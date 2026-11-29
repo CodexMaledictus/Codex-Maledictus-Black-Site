@@ -56,6 +56,9 @@ h2{font:600 clamp(22px,3.6vw,28px)/1.25 'Cinzel',serif;color:var(--brass);margin
 .slot.out .obj{display:block;}
 .slot.out .k{color:var(--dim);}
 .slot.out{background:linear-gradient(90deg,rgba(229,142,62,.07),transparent 75%);}
+.play{display:block;width:100%;height:152px;border:0;margin:0 0 16px;background:#0A0705;}
+.slot.on{background:linear-gradient(90deg,rgba(229,142,62,.14),transparent 80%);}
+.slot.on .k{color:var(--ember);opacity:1;}
 #UNDER{display:none;margin-top:22px;border:1px solid var(--ember);padding:20px 18px;background:rgba(10,7,5,.8);}
 #UNDER.show{display:block;animation:rise 1.2s ease both;}
 @keyframes rise{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
@@ -118,7 +121,7 @@ h2{font:600 clamp(22px,3.6vw,28px)/1.25 'Cinzel',serif;color:var(--brass);margin
   </div>
 
   <h2>What's in the closet</h2>
-  <p class="sub">Fourteen objects are on the record, one for each beat. Take each one off the shelf.</p>
+  <p class="sub">Fourteen objects are on the record, one for each beat. Take each one off the shelf, and it plays.</p>
   <div id="COUNT" aria-live="polite"></div>
   <ol class="shelf" id="SHELF"></ol>
 
@@ -184,6 +187,17 @@ var TRACKS=[
  ['Black Sun','a medallion of a black sun'],
  ['Afterglow','an old photograph of a star']
 ];
+// Suno song ids, in tape order, from the public album page.
+var SONG=['0e8693d6-d6fb-4367-87bf-3c7d08a2ec4d','5903fb35-a62c-4b40-bc5a-46072791511d','c7018350-be86-4589-99b9-9aabbbf81c15','86f9b07f-4846-41a3-9914-9318112df7af','1135ce68-9d9e-4b24-ba98-f170f7915a5f','4b60f351-cb22-4163-90c8-775570b9735e','fb5ea07f-fd96-4ffa-b1e9-9ac296e4b120','dabb61e8-651e-41c0-a937-a9cd363c4657','33be57a1-419c-4b9f-ab6d-8382a740252a','7c66d045-7a4e-470a-9678-90fd4138b4f3','e9c7b60e-836b-467d-b0d4-1c567449e382','a838f8f3-a0be-44ae-a8a8-d29a2c6c42f2','a469f83b-c7d6-4dd3-8a7e-d67960d58a4c','dc086862-5851-43b4-9bba-f04d54c67f0f'];
+var player=null,playing=null;
+function playIn(i,li){
+  if(playing===li)return;
+  if(!player){player=document.createElement('iframe');player.className='play';player.allow='autoplay; encrypted-media';player.loading='lazy';}
+  if(playing){playing.classList.remove('on');playing.querySelector('.k').textContent='Play';}
+  player.title=TRACKS[i][0]+', prod. Codex Maledictus';
+  player.src='https://suno.com/embed/'+SONG[i];
+  li.appendChild(player);li.classList.add('on');li.querySelector('.k').textContent='Playing';playing=li;
+}
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
 function save(o){try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}}
 var st=load();if(!st.out)st.out=[];
@@ -200,11 +214,12 @@ TRACKS.forEach(function(t,i){
   b.innerHTML='<span class="n">'+(i+1)+'</span><span class="t"></span><span class="k">Take it out</span>';
   b.querySelector('.t').textContent=t[0];
   var o=document.createElement('div');o.className='obj';o.textContent='Off the shelf: '+t[1]+'.';
-  function mark(){li.classList.add('out');b.querySelector('.k').textContent='Out';b.setAttribute('aria-expanded','true');}
+  function mark(){li.classList.add('out');b.querySelector('.k').textContent='Play';b.setAttribute('aria-expanded','true');}
   b.setAttribute('aria-expanded','false');
   if(st.out.indexOf(i)>-1)mark();
   b.addEventListener('click',function(){
     if(st.out.indexOf(i)<0){st.out.push(i);save(st);mark();pulse=1;tally(false);}
+    playIn(i,li);
   });
   li.appendChild(b);li.appendChild(o);shelf.appendChild(li);
 });
