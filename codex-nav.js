@@ -822,6 +822,35 @@ const NAV_EXTRAS = {
   'gospel-forgotten-flesh': { summon: { invite: 'When the next transmission is released, it goes to whoever left an address.', button: 'Leave it', done: 'Filed. The next transmission knows where you are.', already: 'Your address is already on file.' } }
 };
 
+// Each room's own page on World Anvil (world-anvil/hub-links.md, Lore and Canon).
+// The base is WORLD_BASE. Rooms outside this script carry their own link.
+const WORLD_BASE = 'https://www.worldanvil.com/w/codex-maledictus-codexmaledictus/a/';
+const WORLD_PAGES = {
+  'apocrypha-chronicle-1': ['The Sealed File of Chronicle I', 'the-sealed-file-of-chronicle-i-document'],
+  'apocrypha-infection': ['Codex Verse II, Infection Remembers', 'codex-verse-ii-E28094-infection-remembers--prologue3A-the-book-opens-article'],
+  'chronicle-1-infection-remembers': ['The Infection That Remembers You', 'the-infection-that-remembers-you-document'],
+  'codex-remembers-you': ['Case File 553-A', 'case-file-553-a-document'],
+  'confession-ledger': ['The Confession Ledger', 'the-confession-ledger-document'],
+  'gospel-forgotten-flesh': ['Gospel I: A Gospel of Forgotten Flesh', 'gospel-i3A-a-gospel-of-forgotten-flesh-document'],
+  'pale-archive': ['The Pale Archivum', 'the-pale-archivum-organization'],
+  'index': ['RF-∇-000', 'rf-E28887-000-document'],
+  'infection-lore': ['The Opening Wound', 'the-opening-wound-law'],
+  'infection-remembers': ['Infection Remembers', 'infection-remembers-document'],
+  'lore-chronicle-1': ['Case File CM-1', 'case-file-cm-1-document'],
+  'madmens-gospel': ['Gospel II: The Madmen\'s Gospel', 'gospel-ii3A-the-madmen-s-gospel-document'],
+  'memory-engine-1': ['The Memory Engine', 'the-memory-engine-item'],
+  'plague-priest-apocrypha': ['What the Congregation Becomes', 'what-the-congregation-becomes-document'],
+  'plague-priest-decoder': ['The Liturgy Decoder', 'the-liturgy-decoder-item'],
+  'plague-priest-liturgy': ['Hymn I, Plague Priest\'s Liturgy', 'hymn-i2C-plague-priest-s-liturgy3A-the-transmission-prose'],
+  'plague-priest-lore': ['The Cathedral of Rot', 'the-cathedral-of-rot-landmark'],
+  'rf-093-apocrypha': ['What the Flood Left Behind', 'what-the-flood-left-behind-document'],
+  'rf-093-invocation': ['The First Memory That Remembers You', 'the-first-memory-that-remembers-you-document'],
+  'rf-093-lore': ['The Ground That Remembers', 'the-ground-that-remembers-document'],
+  'rf-093-mirror': ['The Mirror Protocol', 'the-mirror-protocol-item'],
+  'the-three-weeks': ['The Three Weeks', 'the-three-weeks-document'],
+  'the-transcriptions': ['The Transcriptions', 'the-transcriptions-document'],
+};
+
 function initCodexNav(currentId) {
   const page = CODEX_MAP[currentId];
   if (!page) return;
@@ -829,7 +858,11 @@ function initCodexNav(currentId) {
   navAppendLog(currentId);
 
   // The Pale Archive page IS the navigation.
-  if (currentId === 'pale-archive') return;
+  if (currentId === 'pale-archive') {
+    const pn = document.getElementById('codex-nav');
+    if (pn) { pn.innerHTML = `<div class="cnav-inner"><a class="cnav-world" href="${WORLD_BASE}${WORLD_PAGES[currentId][1]}" target="_blank" rel="noopener"><span class="cnav-door-label">Read its page on World Anvil ↗</span><span class="cnav-door-dest">${WORLD_PAGES[currentId][0]}</span></a></div>`; applyNavPalette(pn, navResolvePalette()); }
+    return;
+  }
 
   const nav = document.getElementById('codex-nav');
   if (!nav) return;
@@ -923,6 +956,8 @@ function initCodexNav(currentId) {
 
       <div class="cnav-start"><a href="/#start">Start here</a><span>·</span><a href="/#leave">Leave your frequency</a></div>
 
+      ${WORLD_PAGES[currentId] ? `<a class="cnav-world" href="${WORLD_BASE}${WORLD_PAGES[currentId][1]}" target="_blank" rel="noopener"><span class="cnav-door-label">Read its page on World Anvil ↗</span><span class="cnav-door-dest">${WORLD_PAGES[currentId][0]}</span></a>` : ''}
+
       ${seal.daily ? `<div class="cseal-daily"><span class="cseal-daily-lbl">· SEAL OF THE DAY ·</span>${seal.daily}</div>` : ''}
 
     </div>
@@ -956,6 +991,8 @@ function applyNavPalette(nav, pal) {
     .cnav-start a { color:var(--cnav-accent); text-decoration:none; opacity:.72; border-bottom:1px solid var(--cnav-accent-dim); padding-bottom:2px; }
     .cnav-start a:hover { opacity:1; }
     .cnav-start span { color:var(--cnav-whisper); margin:0 10px; }
+    .cnav-world { display:flex; flex-direction:column; align-items:center; gap:4px; margin:14px auto 0; text-decoration:none; color:var(--cnav-accent); opacity:.8; text-align:center; }
+    .cnav-world:hover { opacity:1; }
     #codex-nav {
       position: relative; z-index: 10; padding: 80px 32px 100px; width: 100%;
       --cnav-accent: #C9A84C; --cnav-accent-dim: rgba(201,168,76,0.35);
