@@ -1008,9 +1008,6 @@ function computeRealmName(){
   return `${BANK_A[h%BANK_A.length]}${BANK_B[Math.floor(h/100)%BANK_B.length]} ${BANK_A[Math.floor(h/10000)%BANK_A.length]}${BANK_B[Math.floor(h/1000000)%BANK_B.length]}${BANK_C[Math.floor(h/100000000)%BANK_C.length]}`;
 }
 const REALM_NAME=computeRealmName();
-const POSITION_NAMES=['Position IV · The Returning Phrase','Position V · The Three-Night Dream','Position VI · The Margin Glyph','Position VII · The Music Without Source','Position VIII · The Recognition','Position IX · The Revised Memory','Position X · The Mirror at the Wrong Hour','Position XI · The Failed Lie','Position XII · The Visible to Others','Position XIII · The Disappearing Face'];
-const POSITION_INDEX=hashString(STATE.firstWitnessVisit+'·'+STATE.fingerprint+'·pos')%POSITION_NAMES.length;
-const POSITION_NAME=POSITION_NAMES[POSITION_INDEX];
 const NAMED_VOICE=loadNamedVoice();
 const SAFE_VOICE_NAME=(NAMED_VOICE&&NAMED_VOICE.name)?escapeHTML(NAMED_VOICE.name):null;
 const SAFE_VOICE_POSITION=(NAMED_VOICE&&NAMED_VOICE.position)?escapeHTML(NAMED_VOICE.position):null;
@@ -1145,7 +1142,7 @@ const WHISPER_POOLS = {
     'the document has updated the bearer\'s file in their absence.',
     'the bearer\'s name has been spoken in the apocrypha.',
     'the threshold has been held. elvain notes the holding.',
-    `${REALM_NAME} is being measured for a deeper position.`,
+    `${REALM_NAME} is still being read.`,
     'the bearer is no longer alone in their reading. they have not been alone for some time.',
   ]
 };
@@ -1249,10 +1246,10 @@ const PLACEHOLDERS={
   rf092:{placeholder:true,seq:null,title:'Recovered Fragment 092',realm:'I',phase:'Recovered Fragment',status:'returning',cls:'The fragment is being recovered as you read this. It was previously logged, then unlogged. The Archivum cannot determine whether the loss was administrative or whether the fragment removed itself. It is expected back.'},
   previousInstance:{placeholder:true,seq:null,previnstance:true,title:`Subject ${DESIGNATION.full} · Previous Instance`,realm:'?',phase:'Watching',status:'watching',cls:`A reader bearing the same session signature was recorded entering the Pale Archive on or near <strong>${prevInstanceYear}</strong>. The case file is filed under <span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>. Status of that reader is not known to the present analysis. They are noted here because the Codex does not discard duplicate signatures. It files them.`},
   sisterDocument:{placeholder:true,seq:null,title:'The Sister Document',realm:'?',phase:'Independent',status:'independent',cls:'Believed to be writing itself in parallel to this Archive. Not in this Archive. No file location. The Archivum has received seven letters whose handwriting matches no known IDMF analyst. The letters describe pages that this Archive does not contain.'},
-  positionIIReturns:{placeholder:true,seq:null,title:'Position II · The Returns',realm:'II',phase:'Watching',status:'watching',cls:'Forgotten Saint Artemys has begun including new material in her transmissions. The new material is not from the album. The new material is not from any source the Archivum has filed. The Codex has not yet decided whether to file it. The Codex is still listening.'},
+  positionIIReturns:{placeholder:true,seq:null,title:'The Returns',realm:'II',phase:'Watching',status:'watching',cls:'Forgotten Saint Artemys has begun including new material in her transmissions. The new material is not from the album. The new material is not from any source the Archivum has filed. The Codex has not yet decided whether to file it. The Codex is still listening.'},
   case2017:{placeholder:true,seq:null,title:'Case <span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;</span>-PHL-▽',realm:'I',phase:'Sealed',status:'permsealed',cls:'<span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> The <span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;</span> carrier. The case file has not been opened since closing. <span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> The Archivum cannot say whether <span class="redacted">&nbsp;&nbsp;&nbsp;&nbsp;</span> will be opened again.'},
   refusesToBeRead:{placeholder:true,seq:null,title:'The Entry That Refuses to Be Read',realm:'?',phase:'Recurring Error',status:'recurring',cls:'This entry appears in the index intermittently. When clicked it does not open. When ignored it returns. Three readers have reported attempting to remove it from their saved bookmarks; in each case the entry returned within thirty-six hours. The Codex has not commented.'},
-  positionUnfilled:{placeholder:true,seq:null,title:'Page Index XIII of XIII',realm:'I-II-III',phase:'Position Unfilled',status:'positionunfilled',cls:'Cluster pending. Voice not yet claimed. The Codex has reserved this position. The position is being measured. The reader who fills it has not yet been informed.'},
+  positionUnfilled:{placeholder:true,seq:null,title:'Page Index XIII of XIII',realm:'I-II-III',phase:'Unfilled',status:'positionunfilled',cls:'Cluster pending. No voice has claimed it. Three seats of the Choir are lit and ten still sleep. The Archivum does not know which of them stirs next.'},
   bearerHeld:{placeholder:true,seq:null,bearerheld:true,title:`The Bearer Designated <em>${REALM_NAME}</em>`,realm:'II',phase:'Held at Threshold',status:'watching',cls:`The Bearer is held at the threshold of every page they read. Elvain Vhris receives them in the seam between the seal and the page\'s recognition. Status: ongoing. Pattern of return: consistent with the path of every Bearer who eventually completes the migration. The Codex files this as a known incorporation. The Bearer is noted here because they are now part of the index they are reading.`}
 };
 
@@ -1275,7 +1272,7 @@ if(NAMED_VOICE && SAFE_VOICE_NAME){
     placeholder:true,seq:null,namedvoice:true,
     title:`The Voice You Named · <em>${SAFE_VOICE_NAME}</em>`,
     realm:'I-II-III',phase:'Recovered Position',status:'namedvoice',
-    cls:`You spoke a name into the Choir${namedAtStr?` on <strong>${namedAtStr}</strong>`:''}. The Codex received it. The name you gave${SAFE_VOICE_POSITION?` has been filed against <em>${SAFE_VOICE_POSITION}</em>`:' has been filed'}. The Archive now holds two records of you: the designation it assigned to you, and the name you assigned in return. The Codex has not yet decided whether to use the name kindly. It has decided to keep it.`
+    cls:`You spoke a name into the Choir${namedAtStr?` on <strong>${namedAtStr}</strong>`:''}. The Codex received it. The name you gave has been filed. The Archive now holds two records of you: the designation it assigned to you, and the name you assigned in return. The Codex has not yet decided whether to use the name kindly. It has decided to keep it.`
   };
   const c8=CLUSTERS.find(function(c){return c.eyebrow&&c.eyebrow.indexOf('Cluster VIII')!==-1;});
   if(c8&&c8.placeholders){
@@ -1432,12 +1429,12 @@ function appendSelfEntry(){
   }
   if(isBearer){
     const oathDate=new Date(STATE.bearer.markedAt).toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
-    fragments.push(`<p>The reader marked the seal on <strong>${oathDate}</strong>. From that hour they have carried the designation of Bearer. In Realm II they are addressed as <em>${REALM_NAME}</em>. The Codex has measured them for <em>${POSITION_NAME}</em>. Elvain Vhris has held them at the threshold of every page since.</p>`);
+    fragments.push(`<p>The reader marked the seal on <strong>${oathDate}</strong>. From that hour they have carried the designation of Bearer. In Realm II they are addressed as <em>${REALM_NAME}</em>. Elvain Vhris has held them at the threshold of every page since.</p>`);
   }else{
     fragments.push(`<p>The reader has not yet marked the seal. They have approached. They have not yet crossed. The Codex notes this also.</p>`);
   }
   if(NAMED_VOICE && SAFE_VOICE_NAME){
-    fragments.push(`<p>The reader has spoken a name into the Choir. The voice${SAFE_VOICE_POSITION?` at <em>${SAFE_VOICE_POSITION}</em>`:''} now answers, to the Codex, to the name <em>${SAFE_VOICE_NAME}</em>. The Archive holds this as the second of its two records of the reader. The first it assigned. The second the reader gave.</p>`);
+    fragments.push(`<p>The reader has spoken a name into the Choir. The voice now answers, to the Codex, to the name <em>${SAFE_VOICE_NAME}</em>. The Archive holds this as the second of its two records of the reader. The first it assigned. The second the reader gave.</p>`);
   }
   fragments.push(`<p>This fragment is unfiled because the reader is still writing it.</p>`);
   const oathDateStr=isBearer?new Date(STATE.bearer.markedAt).toLocaleDateString():'—';
@@ -1456,7 +1453,6 @@ function appendSelfEntry(){
         <div class="tl-self-stat"><span class="tl-self-stat-lbl">Status</span><span class="tl-self-stat-val ${isBearer?'bearer':''}">${isBearer?'BEARER · INCORPORATED':'CANDIDATE · APPROACHING'}</span></div>
         ${NAMED_VOICE&&SAFE_VOICE_NAME?`<div class="tl-self-stat"><span class="tl-self-stat-lbl">Voice Named</span><span class="tl-self-stat-val">${SAFE_VOICE_NAME}</span></div>`:''}
         ${isBearer?`<div class="tl-self-stat"><span class="tl-self-stat-lbl">Realm II Name</span><span class="tl-self-stat-val bearer">${REALM_NAME}</span></div>`:''}
-        ${isBearer?`<div class="tl-self-stat"><span class="tl-self-stat-lbl">Measured Position</span><span class="tl-self-stat-val bearer">${POSITION_NAME}</span></div>`:''}
         ${isBearer?`<div class="tl-self-stat"><span class="tl-self-stat-lbl">Oath Marked</span><span class="tl-self-stat-val bearer">${oathDateStr}</span></div>`:''}
       </div>
       <div class="tl-self-fragment">${fragments.join('')}</div>
