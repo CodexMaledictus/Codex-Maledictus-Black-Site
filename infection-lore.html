@@ -829,9 +829,6 @@ function computeRealmName(){
   return `${BANK_A[h%BANK_A.length]}${BANK_B[Math.floor(h/100)%BANK_B.length]} ${BANK_A[Math.floor(h/10000)%BANK_A.length]}${BANK_B[Math.floor(h/1000000)%BANK_B.length]}${BANK_C[Math.floor(h/100000000)%BANK_C.length]}`;
 }
 const REALM_NAME=computeRealmName();
-const POSITION_NAMES=['Position IV · The Returning Phrase','Position V · The Three-Night Dream','Position VI · The Margin Glyph','Position VII · The Music Without Source','Position VIII · The Recognition','Position IX · The Revised Memory','Position X · The Mirror at the Wrong Hour','Position XI · The Failed Lie','Position XII · The Visible to Others','Position XIII · The Disappearing Face'];
-const POSITION_INDEX=hashString(STATE.firstWitnessVisit+'·'+STATE.fingerprint+'·pos')%POSITION_NAMES.length;
-const POSITION_NAME=POSITION_NAMES[POSITION_INDEX];
 if(isBearer)document.body.classList.add('bearer-state');
 
 // ════════════════════════════════════════════════════════════
