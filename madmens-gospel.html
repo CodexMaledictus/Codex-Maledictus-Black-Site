@@ -216,11 +216,11 @@ body.admitted #hum{display:block;}
 <div id="tear" aria-hidden="true"></div>
 <div id="cur" aria-hidden="true"></div><div id="cur2" aria-hidden="true"></div>
 
-<div id="intake" role="dialog" aria-label="Ward intake">
+<div id="intake" role="dialog" aria-label="The ward door">
   <div class="intake-box">
     <div id="intake-lines"></div>
-    <button id="admit" type="button">Be admitted</button>
-    <div class="intake-quiet mono" id="intake-quiet">Sound on admission. The ward hums.</div>
+    <button id="admit" type="button">Try the door</button>
+    <div class="intake-quiet mono" id="intake-quiet">Sound when the door opens. The ward hums.</div>
   </div>
 </div>
 
@@ -397,7 +397,7 @@ body.admitted #hum{display:block;}
   $('desig').textContent = 'Patient ' + DESIG;
 
   var stamp = $('stamp');
-  var STAMP = W.reviewed ? 'Status: awake' : W.visits >= 4 ? 'Status: relapsed' : W.visits >= 2 ? 'Status: readmitted' : 'Status: understood';
+  var STAMP = W.reviewed ? 'Status: awake' : W.visits >= 4 ? 'Status: relapsed' : W.visits >= 2 ? 'Status: returned' : 'Status: understood';
   stamp.textContent = STAMP;
 
   // ── SIGNALS (only things the ward can truly know) ──
@@ -407,7 +407,7 @@ body.admitted #hum{display:block;}
   var ua = navigator.userAgent;
   var device = /iPhone|Android.*Mobile/i.test(ua) ? 'the glass in your hand' : /iPad|Tablet/i.test(ua) ? 'the tablet' : 'the screen in front of you';
   var hour = now.getHours();
-  var hourNote = hour < 5 ? 'Admitted in the hours the ward keeps for itself.' : hour >= 22 ? 'Admitted after lights out.' : null;
+  var hourNote = hour < 5 ? 'Came in the hours the ward keeps for itself.' : hour >= 22 ? 'Came in after lights out.' : null;
 
   // ── OBSERVATION LOG ──
   var obsList = $('obs-list'), obsN = $('obs-n'), seen = {}, count = 0, t0 = Date.now();
@@ -432,21 +432,21 @@ body.admitted #hum{display:block;}
   // ── THE INTAKE ──
   var occupied = !!W.occupied;
   var lines = REVIEW ? [
-    ['Ward intake ∴ Gospel II', ''],
+    ['The ward ∴ Gospel II', ''],
     ['Chart review. Day ' + DAYS + '.', 'pale'],
     [DAYS === 13 ? 'You came back on the day it fell.' : 'It fell on the thirteenth. The ward held it for you.', ''],
     ['The sane ones sleep.', 'pale'],
     ['Patient ' + DESIG, 'hot']
   ] : W.visits === 1 ? [
-    ['Ward intake ∴ Gospel II', ''],
+    ['The ward ∴ Gospel II', ''],
     ['Seal: the Hollow Choir', ''],
     ['Statements on file: III', ''],
     ['A fourth is being taken.', 'pale'],
     ['Patient ' + DESIG, 'hot']
   ] : [
-    ['Ward intake ∴ Gospel II', ''],
-    ['Readmitted. Visit ' + W.visits + ' on the chart.', 'pale'],
-    [occupied ? 'Statement II: occupied.' : 'The ward kept your bed.', occupied ? 'hot' : ''],
+    ['The ward ∴ Gospel II', ''],
+    ['Back again. Visit ' + W.visits + ' on the chart.', 'pale'],
+    [occupied ? 'Statement II: occupied.' : 'The door is still open.', occupied ? 'hot' : ''],
     ['Patient ' + DESIG, 'hot']
   ];
   var box = $('intake-lines');
@@ -507,10 +507,10 @@ body.admitted #hum{display:block;}
   });
 
   function afterAdmission(){
-    obs('Admitted at ' + timeStr + ', ' + weekday + '. The patient came of their own accord.', 2);
+    obs('The door was never locked. Opened at ' + timeStr + ', ' + weekday + '. The patient came of their own accord.', 2);
     obs('Observed through ' + device + '.', 1);
     if (hourNote) obs(hourNote, 2);
-    if (W.visits > 1) obs('Readmitted. ' + W.visits + ' admissions on this chart.', 3);
+    if (W.visits > 1) obs('Back again. ' + W.visits + ' visits on this chart, and the door was never locked.', 3);
     if (W.reviewed) markKept();
     else if (DAYS < 13) obs(DAYS > 0 ? 'Day ' + DAYS + ' on the chart. Review falls on the thirteenth.' : 'Chart opened. Review falls on the thirteenth day.', 1);
     if (REVIEW) obs('Reviewed on day ' + DAYS + '. The thirteenth Transmission is named The Sane Ones Sleep. The patient came back awake. It is held under their number now.', 3);
@@ -580,7 +580,7 @@ body.admitted #hum{display:block;}
     tx2.beginPath(); tx2.moveTo((Math.random()-.5)*2*DPR, 0); tx2.lineTo((Math.random()-.5)*3*DPR, len); tx2.stroke();
     tx2.restore();
     group.n++;
-    if (admitted && ++strokes === 39) obs('Thirty-nine marks on the wall since you were admitted. You did not see who made them.', 3);
+    if (admitted && ++strokes === 39) obs('Thirty-nine marks on the wall since you walked in. You did not see who made them.', 3);
   }
   var startMarks = Math.min(W.visits * 6, 36);
   for (var i = 0; i < startMarks; i++) scratch();
@@ -807,7 +807,7 @@ body.admitted #hum{display:block;}
   try{
     console.log('%cWARD RECORD ∴ GOSPEL II', 'color:#C8322A;font-family:monospace;font-size:16px;letter-spacing:.2em;');
     console.log('%cI heard my name before I ever answered back.', 'color:#A07CC0;font-family:serif;font-size:14px;font-style:italic;');
-    console.log('%cPatient ' + DESIG + '. Admitted ' + timeStr + '.', 'color:#9AA39B;font-family:monospace;font-size:12px;');
+    console.log('%cPatient ' + DESIG + '. Walked in ' + timeStr + '.', 'color:#9AA39B;font-family:monospace;font-size:12px;');
     console.log('%c( every door on the ward opens for anyone who asks it the way the Gospel asks )', 'color:#4A5650;font-family:monospace;font-size:11px;font-style:italic;');
   }catch(e){}
 })();

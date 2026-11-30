@@ -812,6 +812,7 @@ CODEX_MAP['index'].pathB = CODEX_ROUTE[0];
 const SUMMON_RITE = { invite: 'The Cathedral does not announce its rites. Leave an address and the next one will find you.', button: 'Be found', done: 'Entered. The next rite knows where you are.', already: 'Your address is already with the congregation.' };
 const SUMMON_FRAGMENT = { invite: 'Other fragments survive. When one is recovered, the file sends word to whoever left an address.', button: 'Leave it', done: 'Filed. The next fragment knows where you are.', already: 'Your address is already in the file.' };
 const NAV_EXTRAS = {
+  'madmens-gospel': { outlet: { href: 'madmans-closet.html', label: 'Open the closet', dest: "Beats From the Madman's Closet, fourteen beats" } },
   'plague-priest-liturgy': { summon: SUMMON_RITE },
   'plague-priest-lore': { outlet: { href: 'plague-priest-liturgy.html', label: 'Hear what it was tuned to', dest: 'The Liturgy, as recovered' } },
   'plague-priest-decoder': { outlet: { href: 'plague-priest-liturgy.html', label: 'Hear the lines you decoded', dest: 'The Liturgy, as recovered' } },

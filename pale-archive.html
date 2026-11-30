@@ -771,8 +771,8 @@ body.bearer-state .attune-inscription .insc-line{color:var(--bearer-amber);}
 </div>
 
 <div id="WITNESSED">
-  <div class="wit-text" id="wit-text">YOU HAVE BEEN WITNESSED</div>
-  <div class="wit-sub" id="wit-sub">// the pale archive is now open //</div>
+  <div class="wit-text" id="wit-text">THE ARCHIVE OPENS</div>
+  <div class="wit-sub" id="wit-sub">// it was never closed //</div>
 </div>
 
 <div id="RETURNING">
@@ -2032,7 +2032,7 @@ function runReturningSequence(){
     lines.push({text:'THE ARCHIVE REMEMBERS YOU.',cls:'rt-gold'});
   }
   lines.push({text:'',cls:'rt-dim'});
-  lines.push({text:`You were last witnessed ${daysSince===0?'earlier today':`${daysSince} day${daysSince!==1?'s':''} ago`}.`,cls:''});
+  lines.push({text:`You were last here ${daysSince===0?'earlier today':`${daysSince} day${daysSince!==1?'s':''} ago`}.`,cls:''});
   lines.push({text:`You have returned ${STATE.roomVisits-1} time${STATE.roomVisits!==2?'s':''}.`,cls:''});
   if(wasInscribed){
     lines.push({text:'',cls:'rt-dim'});

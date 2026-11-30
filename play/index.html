@@ -166,6 +166,10 @@
     .deskview .back{display:block;margin:16px auto 0;background:transparent;border:1px solid #6B5A2A;color:#E0C878;font:400 .72rem 'Share Tech Mono',monospace;letter-spacing:.14em;text-transform:uppercase;padding:8px 14px;cursor:pointer;}
     @media (max-width:640px){.deskview .desk{grid-template-columns:1fr;gap:16px;}}
     @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+    .leave{font:400 .7rem/1.5 'Share Tech Mono',monospace;letter-spacing:.2em;text-transform:uppercase;text-align:center;margin:40px 0 70px;}
+    .leave a{color:#C9A84C;text-decoration:none;opacity:.75;border-bottom:1px solid rgba(201,168,76,.35);padding-bottom:2px;}
+    .leave a:hover{opacity:1;}
+    .leave span{color:#8E8676;margin:0 10px;}
   </style>
 </head>
 <body>
@@ -209,6 +213,7 @@
   </div>
 
   <div class="after" id="after"></div>
+  <p class="leave"><a href="/">Return to the Surface</a><span>·</span><a href="/#start">Start here</a></p>
 </main>
 <button class="deskbtn" id="deskbtn" type="button" aria-haspopup="dialog">Her desk</button>
 <div class="deskview" id="deskview" role="dialog" aria-modal="true" aria-label="Her desk"><div class="in"><div id="deskcopy"></div><p class="said" id="desksaid"></p><button class="back" id="deskback" type="button">Back to the screen</button></div></div>
