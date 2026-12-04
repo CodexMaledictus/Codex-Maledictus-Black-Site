@@ -955,7 +955,7 @@ function initCodexNav(currentId) {
         ${realmGloss ? `<span class="cnav-realm-gloss">${realmGloss}</span>` : ''}
       </div>
 
-      <div class="cnav-start"><a href="/#start">Start here</a><span>·</span><a href="/#leave">Leave your frequency</a></div>
+      <div class="cnav-start"><a href="/">Return to the Surface</a><span>·</span><a href="/#leave">Leave your frequency</a></div>
 
       ${WORLD_PAGES[currentId] ? `<a class="cnav-world" href="${WORLD_BASE}${WORLD_PAGES[currentId][1]}" target="_blank" rel="noopener"><span class="cnav-door-label">Read its page on World Anvil ↗</span><span class="cnav-door-dest">${WORLD_PAGES[currentId][0]}</span></a>` : ''}
 
