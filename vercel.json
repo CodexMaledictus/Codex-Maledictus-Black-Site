@@ -6,5 +6,10 @@
     { "source": "/forgotten-saint-artemys.html", "destination": "/pale-archive.html", "permanent": true },
     { "source": "/recovered-fragments.html", "destination": "/pale-archive.html", "permanent": true },
     { "source": "/apollo-gavinci.html", "destination": "/start/", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/the-unheard", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }] },
+    { "source": "/the-unheard/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }] },
+    { "source": "/Assets/the-unheard/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
   ]
 }

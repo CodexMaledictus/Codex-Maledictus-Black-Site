@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>The Unheard · Codex Maledictus</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--room:#06060A;--gold:#C9A35A;--gold2:rgba(201,163,90,.3);--bone:#E6DCC8;--dim:#A39684;}
+*{margin:0;padding:0;box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{background:var(--room);}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#120d06 0%,var(--room) 60%);color:var(--bone);font-family:'IM Fell English',serif;overflow-x:hidden;}
+#APP{max-width:720px;margin:0 auto;padding:clamp(32px,8vh,80px) 20px 56px;}
+.eye{font:400 12px 'Share Tech Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);}
+h1{font:700 clamp(36px,8vw,60px)/1.06 'Cinzel Decorative',serif;color:var(--gold);margin:12px 0 18px;}
+.one{font-size:clamp(20px,3vw,24px);line-height:1.5;max-width:30em;margin-bottom:30px;}
+.player{border:1px solid var(--gold2);background:rgba(10,8,5,.75);padding:20px 18px;margin-bottom:34px;}
+.track{font:600 clamp(18px,3vw,22px) 'Cinzel',serif;color:var(--bone);margin-bottom:14px;}
+.row{display:flex;align-items:center;gap:14px;}
+.play{flex:0 0 56px;height:56px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;display:grid;place-items:center;}
+.play:hover,.play:focus-visible{background:rgba(201,163,90,.12);outline:none;}
+.play svg{width:20px;height:20px;fill:currentColor;}
+.bar{flex:1;height:28px;position:relative;cursor:pointer;touch-action:none;}
+.bar::before{content:"";position:absolute;left:0;right:0;top:13px;height:2px;background:var(--gold2);}
+.fill{position:absolute;left:0;top:13px;height:2px;width:0;background:var(--gold);}
+.time{font:400 12px 'Share Tech Mono',monospace;color:var(--dim);min-width:84px;text-align:right;}
+.wait{font-style:italic;color:var(--dim);font-size:18px;}
+section{border-top:1px solid var(--gold2);padding:28px 0 8px;}
+h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var(--gold);margin-bottom:14px;}
+.record p{font-size:clamp(18px,2.6vw,20px);line-height:1.65;margin-bottom:16px;max-width:34em;}
+.keep{font-size:18px;line-height:1.6;color:var(--dim);margin-top:26px;max-width:34em;}
+.home{display:inline-block;margin-top:34px;font:400 12px 'Share Tech Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);text-decoration:none;}
+.home:hover,.home:focus-visible{color:var(--gold);outline:none;}
+</style>
+</head>
+<body>
+<main id="APP">
+  <div class="eye">Sealed · for those who answered the letter</div>
+  <h1>The Unheard</h1>
+  <p class="one">This song has not been released. It is not on any platform and it is not in any other room. It is here because you answered.</p>
+
+  <div class="player" id="player">
+    <div class="track" id="track-name">Title to come</div>
+    <div class="row" id="controls" hidden>
+      <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 20 20" id="icon"><path d="M5 3l12 7-12 7z"/></svg></button>
+      <div class="bar" id="bar" role="slider" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div></div>
+      <div class="time" id="time">0:00</div>
+    </div>
+    <p class="wait" id="wait">The song is still being carried down. Return soon.</p>
+    <audio id="song" preload="metadata" src="/Assets/the-unheard/song.mp3"></audio>
+  </div>
+
+  <section class="record">
+    <h2>The record</h2>
+    <div id="record-text">
+      <p>The record of this song is being written.</p>
+    </div>
+  </section>
+
+  <p class="keep">Keep it close. If you share the door, share it with someone who will listen to the end.</p>
+  <a class="home" href="/witness-circle.html">Back to the Witness Circle</a>
+</main>
+<script>
+(function(){
+  var a=document.getElementById('song'),b=document.getElementById('play'),bar=document.getElementById('bar'),
+      fill=document.getElementById('fill'),t=document.getElementById('time'),icon=document.getElementById('icon'),
+      ctl=document.getElementById('controls'),wait=document.getElementById('wait');
+  var PLAY='<path d="M5 3l12 7-12 7z"/>',PAUSE='<path d="M5 3h3.5v14H5zM11.5 3H15v14h-3.5z"/>';
+  function fmt(s){if(!isFinite(s))return '0:00';s=Math.floor(s);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function show(){ctl.hidden=false;wait.hidden=true;}
+  a.addEventListener('loadedmetadata',function(){show();t.textContent='0:00 / '+fmt(a.duration);});
+  a.addEventListener('error',function(){ctl.hidden=true;wait.hidden=false;});
+  a.addEventListener('timeupdate',function(){var p=a.duration?a.currentTime/a.duration*100:0;fill.style.width=p+'%';bar.setAttribute('aria-valuenow',Math.round(p));t.textContent=fmt(a.currentTime)+' / '+fmt(a.duration);});
+  a.addEventListener('play',function(){icon.innerHTML=PAUSE;b.setAttribute('aria-label','Pause');});
+  a.addEventListener('pause',function(){icon.innerHTML=PLAY;b.setAttribute('aria-label','Play');});
+  a.addEventListener('ended',function(){a.currentTime=0;});
+  b.addEventListener('click',function(){a.paused?a.play():a.pause();});
+  function seek(e){var r=bar.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(a.duration)a.currentTime=Math.max(0,Math.min(1,x))*a.duration;}
+  var drag=false;
+  bar.addEventListener('pointerdown',function(e){drag=true;bar.setPointerCapture(e.pointerId);seek(e);});
+  bar.addEventListener('pointermove',function(e){if(drag)seek(e);});
+  bar.addEventListener('pointerup',function(){drag=false;});
+  bar.addEventListener('keydown',function(e){if(!a.duration)return;if(e.key==='ArrowRight')a.currentTime=Math.min(a.duration,a.currentTime+5);if(e.key==='ArrowLeft')a.currentTime=Math.max(0,a.currentTime-5);if(e.key===' '||e.key==='Enter'){e.preventDefault();b.click();}});
+})();
+</script>
+</body>
+</html>
