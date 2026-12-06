@@ -38,6 +38,7 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
 .record .margin{font-style:italic;color:var(--dim);}
 .record .margin span{font:400 11px 'Share Tech Mono',monospace;letter-spacing:.18em;text-transform:uppercase;font-style:normal;margin-right:8px;color:var(--gold);}
 .record .sign{font-size:17px;color:var(--dim);}
+.record .ally{color:var(--gold);}
 .keep{font-size:18px;line-height:1.6;color:var(--dim);margin-top:26px;max-width:34em;}
 .home{display:inline-block;margin-top:34px;font:400 12px 'Share Tech Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);text-decoration:none;}
 .home:hover,.home:focus-visible{color:var(--gold);outline:none;}
@@ -51,7 +52,7 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
   <p class="one">This Transmission is held in the Archive and not yet broadcast. It is on no platform and in no other room. It opens here because you answered the letter.</p>
 
   <div class="player" id="player">
-    <div class="track" id="track-name">Title to come</div>
+    <div class="track" id="track-name">Blind to the Facts</div>
     <div class="row" id="controls" hidden>
       <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 20 20" id="icon"><path d="M5 3l12 7-12 7z"/></svg></button>
       <div class="bar" id="bar" role="slider" aria-label="Position in the song" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><div class="fill" id="fill"></div></div>
@@ -64,8 +65,20 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
   <section class="record">
     <h2>The record</h2>
     <div id="record-text">
-      <p>The record of this song is being written.</p>
+      <dl class="fields">
+        <dt>Transmission</dt><dd>Blind to the Facts</dd>
+        <dt>Voice</dt><dd>Apollo Gavinci</dd>
+        <dt>Filed</dt><dd>at the water, ahead of its album</dd>
+        <dt>Classification</dt><dd>Held. Not broadcast.</dd>
+        <dt>May be heard by</dt><dd>those who answered the letter</dd>
+        <dt>Read beside</dt><dd>The Observer Mechanic, The Clay of Siloam</dd>
+      </dl>
+      <p>A whole city pressed clay on its own eyes and called it a map. He had it on him too. He walked to the water blind and washed it off, and when he told them what he saw, they put him out.</p>
+      <p class="margin"><span>Margin</span> He said it has to be you that asks. Nobody could wash it off for them. They came down here and asked, and the clay came off on the way.</p>
+      <p class="ally">The record files you as a Witness, and an ally of Apollo Gavinci.</p>
+      <p class="sign">Filed by Elvain Vhris, Shadow Scribe of the Codex Maledictus.</p>
     </div>
+
 
   </section>
 
