@@ -94,7 +94,7 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
   try{d=localStorage.getItem(K);if(!d){d=new Date().toISOString().slice(0,7);localStorage.setItem(K,d);}}catch(x){}
   if(!d)return;
   var p=d.split('-'),m=new Date(+p[0],+p[1]-1,1).toLocaleString('en-US',{month:'long',year:'numeric'}),el=document.getElementById('kin-since');
-  if(el){el.textContent='Kin since '+m;el.hidden=false;}
+  if(el){el.textContent='Filed as kin, '+m+'.';el.hidden=false;}
 })();
 </script>
 <script>
