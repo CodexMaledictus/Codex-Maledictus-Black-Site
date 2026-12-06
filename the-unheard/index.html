@@ -50,7 +50,7 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
   <div class="eye">Held · for those who answered the letter</div>
   <h1>The Unheard</h1>
   <div class="sub">The inner reading</div>
-  <p class="one">This Transmission is held in the Archive and not yet broadcast. It is on no platform and in no other room. It opens here because you answered the letter.</p>
+  <p class="one" id="room-line">This Transmission is held in the Archive and not yet broadcast. It is on no platform and in no other room. It opens here because you answered the letter.</p>
 
   <div class="player" id="player">
     <div class="track" id="track-name">Blind to the Facts</div>
@@ -70,7 +70,7 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
         <dt>Transmission</dt><dd>Blind to the Facts</dd>
         <dt>Voice</dt><dd>Apollo Gavinci</dd>
         <dt>Filed</dt><dd>at the water, ahead of its album</dd>
-        <dt>Classification</dt><dd>Held. Not broadcast.</dd>
+        <dt>Classification</dt><dd id="class-line">Held. Not broadcast.</dd>
         <dt>May be heard by</dt><dd>those who answered the letter</dd>
         <dt>Read beside</dt><dd>The Observer Mechanic, The Clay of Siloam</dd>
       </dl>
@@ -79,6 +79,7 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
       <p class="ally">The record files you as a Witness, and as his kin.</p>
       <p class="since" id="kin-since" hidden></p>
       <p class="sign">Filed by Elvain Vhris, Shadow Scribe of the Codex Maledictus.</p>
+      <p class="since" id="broadcast-line" hidden></p>
     </div>
 
 
@@ -87,6 +88,19 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
   <p class="keep">Keep it close. If you share the door, share it with someone who will listen to the end.</p>
   <a class="home" href="/witness-circle.html">Back to the Witness Circle</a>
 </main>
+<script>
+// RELEASE DAY (Lore and Canon ruling, Dec 6, in growth/current-word.md). On the day Blind to the Facts is public,
+// set BROADCAST to the date, e.g. 'January 9, 2027', and push with Apollo's word. All three change together.
+// The room then takes the next held song Apollo chooses. Never leave a public song called unheard.
+(function(){
+  var BROADCAST = '';
+  if(!BROADCAST) return;
+  var r=document.getElementById('room-line'), c=document.getElementById('class-line'), b=document.getElementById('broadcast-line');
+  if(r) r.textContent='Blind to the Facts was a song its kin heard before the world did. It opened here because they answered the letter.';
+  if(c) c.textContent='Broadcast.';
+  if(b){ b.textContent='Broadcast '+BROADCAST+'. Its kin heard it here first.'; b.hidden=false; }
+})();
+</script>
 <script>
 // the first month this device opened the room is kept on this device only, and shown back to its kin
 (function(){
