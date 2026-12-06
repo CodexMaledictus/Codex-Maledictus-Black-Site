@@ -74,7 +74,7 @@ h1{font:700 clamp(36px,8vw,68px)/1.08 'Cinzel',serif;color:var(--bone);margin:12
 <body>
 <canvas id="SKY" aria-hidden="true"></canvas>
 <main id="APP">
-  <p class="arrive">Part of the snow on an old analog television was the oldest light there is.</p>
+  <p class="arrive">The astrologers read the sky with brass rings. The physicists read it with two slits. They were asking the same question.</p>
   <div class="eye">The sanctioned record · Codex Esoterica · Read by Elvain Vhris and Elyon Vhar</div>
   <h1>The Transcriptions</h1>
   <p class="intro">Real sources come first. Then the Codex reads them back. It has never claimed they prove anything. You'll be asked what you think, and your answer will be kept.</p>
@@ -157,37 +157,51 @@ if(Object.keys(file.v).length){file.returned=true;}
 tally();
 if(window.CodexSummon)CodexSummon.mount(document.getElementById('summon'),{invite:'The next reading goes out by email to whoever leaves an address. It’s a mailing list, and every email carries the way out.',button:'Leave it',done:'Filed. The next reading knows where you are.',already:'Your address is already on file.'});
 
-// ── THE SKY ── slow mottling in the colors of a microwave sky map. No two frames are quite the same.
-var cv=document.getElementById('SKY'),x=cv.getContext('2d'),W=96,H=60,img,buf=document.createElement('canvas'),bx=buf.getContext('2d');
-buf.width=W;buf.height=H;img=bx.createImageData(W,H);
-function hash(a,b){var s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s);}
-function noise(a,b){var i=Math.floor(a),j=Math.floor(b),f=a-i,g=b-j;f=f*f*(3-2*f);g=g*g*(3-2*g);return (hash(i,j)*(1-f)+hash(i+1,j)*f)*(1-g)+(hash(i,j+1)*(1-f)+hash(i+1,j+1)*f)*g;}
-// the buffer keeps the screen's shape, so the blotches stay round on a tall phone
-function size(){cv.width=Math.min(innerWidth,900);cv.height=Math.min(innerHeight,900);W=Math.max(40,Math.round(cv.width/8));H=Math.max(40,Math.round(cv.height/8));buf.width=W;buf.height=H;img=bx.createImageData(W,H);}
+// ── THE SKY ── an astrolabe turning slowly over a double-slit screen. Points of light land one at a time, at random, and build the stripes.
+var cv=document.getElementById('SKY'),x=cv.getContext('2d'),dpr=1,CW=0,CH=0,dots=[];
+function size(){dpr=Math.min(window.devicePixelRatio||1,2);CW=innerWidth;CH=innerHeight;cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);x.setTransform(dpr,0,0,dpr,0,0);dots=dots.filter(function(d){return d.x<CW&&d.y<CH;});}
+// how bright the screen is at a given x: an interference pattern under a soft envelope
+function prob(px){var u=(px/CW-.5)*2,env=Math.exp(-u*u*2.4),c=Math.cos(u*(CW<700?11:16));return env*c*c;}
+function land(){for(var k=0;k<40;k++){var px=Math.random()*CW;if(Math.random()<prob(px))return px;}return null;}
+function addDots(n){for(var i=0;i<n;i++){var px=land();if(px===null)continue;dots.push({x:px,y:Math.random()*CH,a:1});}if(dots.length>1400)dots.splice(0,dots.length-1400);}
+function ring(cx,cy,r,a){x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.strokeStyle='rgba(240,165,96,'+a+')';x.stroke();}
 function paint(t){
-  var d=img.data,k=0;
-  for(var j=0;j<H;j++)for(var i=0;i<W;i++){
-    var n=noise(i*.16+t*.012,j*.2-t*.008)*.5+noise(i*.38-t*.02,j*.42+t*.016)*.3+noise(i*.8+t*.03,j*.86)*.2;
-    n=(n-.5)*2.6;
-    var r=5,g=7,b=11;
-    if(n>0){r+=n*150;g+=n*70;b+=n*12;}else{r+=-n*12;g+=-n*44;b+=-n*88;}
-    d[k++]=r;d[k++]=g;d[k++]=b;d[k++]=255;
-  }
-  bx.putImageData(img,0,0);
-  x.imageSmoothingEnabled=true;x.drawImage(buf,0,0,cv.width,cv.height);
-  var v=x.createRadialGradient(cv.width/2,cv.height/2,cv.height*.25,cv.width/2,cv.height/2,cv.width*.72);v.addColorStop(0,'rgba(5,7,11,.12)');v.addColorStop(1,'rgba(5,7,11,.82)');x.fillStyle=v;x.fillRect(0,0,cv.width,cv.height);
+  x.fillStyle='#05070B';x.fillRect(0,0,CW,CH);
+  // the stripes the dots have built so far, a faint cold glow
+  var build=Math.min(1,dots.length/900);
+  for(var px=0;px<CW;px+=3){var p=prob(px);if(p<.04)continue;x.fillStyle='rgba(127,180,220,'+(p*.11*build).toFixed(3)+')';x.fillRect(px,0,3,CH);}
+  // the astrolabe
+  var cx=CW/2,cy=CH*.42,R=Math.min(CW,CH)*(CW<700?.44:.38);x.lineWidth=1;
+  ring(cx,cy,R,.26);ring(cx,cy,R*.93,.16);ring(cx,cy,R*.62,.13);ring(cx,cy,R*.3,.11);
+  x.save();x.translate(cx,cy);x.rotate(t*.004);
+  for(var i=0;i<120;i++){var ang=i*Math.PI/60,l=i%10===0?R*.1:(i%5===0?R*.055:R*.03);x.beginPath();x.moveTo(Math.cos(ang)*R,Math.sin(ang)*R);x.lineTo(Math.cos(ang)*(R-l),Math.sin(ang)*(R-l));x.strokeStyle='rgba(240,165,96,'+(i%10===0?.26:.14)+')';x.stroke();}
+  x.restore();
+  // the rete: the off-centre ring of the zodiac and the star pointers, turning the other way
+  x.save();x.translate(cx,cy);x.rotate(-t*.011);
+  x.beginPath();x.arc(0,-R*.2,R*.66,0,Math.PI*2);x.strokeStyle='rgba(240,165,96,.21)';x.stroke();
+  x.beginPath();x.arc(0,-R*.2,R*.6,0,Math.PI*2);x.strokeStyle='rgba(240,165,96,.1)';x.stroke();
+  var stars=[[.82,.3],[.7,1.4],[.55,2.2],[.88,3.1],[.64,4.0],[.76,4.9],[.5,5.6]];
+  for(var s=0;s<stars.length;s++){var sr=R*stars[s][0],sa=stars[s][1];x.beginPath();x.moveTo(Math.cos(sa)*sr*.55,Math.sin(sa)*sr*.55);x.lineTo(Math.cos(sa)*sr,Math.sin(sa)*sr);x.strokeStyle='rgba(240,165,96,.16)';x.stroke();x.beginPath();x.arc(Math.cos(sa)*sr,Math.sin(sa)*sr,1.6,0,Math.PI*2);x.fillStyle='rgba(240,165,96,.45)';x.fill();}
+  x.restore();
+  // the alidade, the ruler that reads the sky, slowest of all
+  x.save();x.translate(cx,cy);x.rotate(t*.002+1);x.beginPath();x.moveTo(-R*.98,0);x.lineTo(R*.98,0);x.strokeStyle='rgba(240,165,96,.1)';x.stroke();x.restore();
+  // the points of light; inside the instrument they take its gold
+  for(var k=0;k<dots.length;k++){var d=dots[k];d.a-=.0016;if(d.a<=0)continue;var dx=d.x-cx,dy=d.y-cy,inside=dx*dx+dy*dy<R*R;x.fillStyle=inside?'rgba(240,165,96,'+(d.a*.8).toFixed(3)+')':'rgba(127,180,220,'+(d.a*.75).toFixed(3)+')';x.fillRect(d.x,d.y,1.4,1.4);}
+  dots=dots.filter(function(d){return d.a>0;});
+  var v=x.createRadialGradient(CW/2,CH/2,Math.min(CW,CH)*.3,CW/2,CH/2,Math.max(CW,CH)*.75);v.addColorStop(0,'rgba(5,7,11,0)');v.addColorStop(1,'rgba(5,7,11,.8)');x.fillStyle=v;x.fillRect(0,0,CW,CH);
 }
 var speed=1,clock=Math.random()*400,lastT=performance.now(),lastP=0;
 function frame(now){
   requestAnimationFrame(frame);
   if(document.hidden){lastT=now;return;}
   clock+=(now-lastT)/1000*speed;lastT=now;
-  if(now-lastP<120)return;lastP=now;paint(clock);
+  if(now-lastP<90)return;lastP=now;addDots(Math.random()<speed*.9?2:0);paint(clock);
 }
 size();addEventListener('resize',function(){size();paint(clock);});
+if(REDUCED){addDots(900);dots.forEach(function(d){d.a=.6+Math.random()*.4;});}else{addDots(520);}
 paint(clock);if(!REDUCED)requestAnimationFrame(frame);
 
-// ── STAYING ── the mottling slows, and the page says what it is
+// ── STAYING ── the instrument slows, and the page says what it is
 var still=document.getElementById('STILL'),lastAct=Date.now(),stage=0;
 function wake(){lastAct=Date.now();stage=0;speed=1;still.classList.remove('on');}
 ['pointermove','pointerdown','keydown','scroll','touchstart'].forEach(function(n){addEventListener(n,wake,{passive:true});});
@@ -195,9 +209,9 @@ setInterval(function(){
   if(document.hidden){lastAct=Date.now();return;}
   var s=(Date.now()-lastAct)/1000;
   function say(t,sp){still.textContent=t;still.classList.add('on');speed=sp;}
-  if(s>=13&&stage<1){stage=1;say('These are the colors astronomers use for the oldest light.',.6);}
-  if(s>=26&&stage<2){stage=2;say('The light on those maps left before there was anyone to receive it.',.3);}
-  if(s>=39&&stage<3){stage=3;say('You’ve been looking at it for thirty-nine seconds. It has been arriving for 13.8 billion years.',.1);}
+  if(s>=13&&stage<1){stage=1;say('Every point of light lands alone. None of them knows the pattern it belongs to.',.6);}
+  if(s>=26&&stage<2){stage=2;say('Send light through two slits one particle at a time, and the stripes still form. It was first tried in 1909.',.3);}
+  if(s>=39&&stage<3){stage=3;say('You’ve been watching for thirty-nine seconds. The pattern has been writing itself the whole time.',.1);}
 },1000);
 try{console.log('%cthe sources are real. that was never the part you should be worried about.','color:#F0A560;font-family:monospace;');}catch(e){}
 })();
