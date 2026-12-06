@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="canonical" href="https://codexmaledictus.com/testimony.html" />
+<title>Testimony · Codex Maledictus</title>
+<meta name="description" content="Leave a testimony for the record. Each month the Archive enters the ones that must not go unheard, under the name their witness chose.">
+<meta property="og:title" content="Codex Maledictus · Testimony">
+<meta property="og:description" content="Each month the Archive enters the testimonies that must not go unheard, under the name their witness chose.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codexmaledictus.com/testimony.html">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--room:#07070A;--gold:#C9A35A;--gold2:rgba(201,163,90,.3);--bone:#E6DCC8;--dim:#A39684;}
+*{margin:0;padding:0;box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{background:var(--room);}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#110c07 0%,var(--room) 60%);color:var(--bone);font-family:'IM Fell English',serif;overflow-x:hidden;}
+#APP{max-width:720px;margin:0 auto;padding:clamp(28px,6vh,64px) 20px 56px;}
+.home{font:400 12px 'Share Tech Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);text-decoration:none;}
+.home:hover,.home:focus-visible{color:var(--gold);outline:none;}
+.eye{font:400 12px 'Share Tech Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-top:32px;}
+h1{font:700 clamp(34px,7.4vw,56px)/1.08 'Cinzel Decorative',serif;color:var(--gold);margin:10px 0 18px;}
+.one{font-size:clamp(20px,3vw,23px);line-height:1.5;margin-bottom:14px;max-width:32em;}
+.two{font-size:clamp(18px,2.6vw,20px);line-height:1.6;color:var(--dim);margin-bottom:28px;max-width:34em;}
+form{border-top:1px solid var(--gold2);padding-top:26px;}
+label{display:block;font:400 12px 'Share Tech Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 8px;}
+label small{text-transform:none;letter-spacing:.04em;opacity:.8;}
+textarea,input[type=text],input[type=email]{width:100%;background:#060406;border:1px solid var(--gold2);color:var(--bone);font:400 18px/1.55 'IM Fell English',serif;padding:12px;margin-bottom:20px;caret-color:var(--gold);}
+input[type=email]{font:400 16px 'Share Tech Mono',monospace;}
+textarea{min-height:200px;resize:vertical;}
+textarea:focus,input:focus{outline:none;border-color:var(--gold);}
+::placeholder{color:var(--dim);opacity:.8;}
+.consent{display:flex;gap:12px;align-items:flex-start;font:400 18px/1.5 'IM Fell English',serif;letter-spacing:0;text-transform:none;color:var(--bone);margin:4px 0 22px;cursor:pointer;}
+.consent input{flex:0 0 22px;width:22px;height:22px;margin-top:3px;accent-color:var(--gold);}
+.send{background:none;border:1px solid var(--gold);color:var(--gold);font:400 13px 'Share Tech Mono',monospace;letter-spacing:.16em;text-transform:uppercase;padding:14px 22px;cursor:pointer;}
+.send:hover,.send:focus-visible{background:var(--gold);color:var(--room);outline:none;}
+.send[disabled]{opacity:.5;cursor:wait;}
+.note{font-size:18px;line-height:1.55;margin-top:18px;max-width:34em;}
+.fine{font-size:16px;line-height:1.6;color:var(--dim);margin-top:30px;max-width:36em;}
+.trap{position:absolute;left:-9999px;}
+</style>
+</head>
+<body>
+<main id="APP">
+  <a class="home" href="/">Return to the Surface</a>
+  <div class="eye">The record is open</div>
+  <h1>Testimony</h1>
+  <p class="one">Some things you hear stay with you. If something here stayed with you, set it down.</p>
+  <p class="two">Each month the Archive reads every testimony. The ones that must not go unheard are entered in the record, under the name their witness chose.</p>
+
+  <form id="testimony" action="https://formspree.io/f/mnjrrlbo" method="POST">
+    <input type="hidden" name="_subject" id="subj" value="Testimony">
+    <input type="hidden" name="form" value="testimony">
+    <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+    <label for="t-words">Your testimony</label>
+    <textarea id="t-words" name="testimony" required maxlength="3000" placeholder="What you heard, and what it did."></textarea>
+
+    <label for="t-name">The name to enter it under <small>(any name you choose)</small></label>
+    <input type="text" id="t-name" name="name" maxlength="60" autocomplete="nickname" placeholder="the name the record will keep">
+
+    <label for="t-email">An address, if you want word when it is entered <small>(optional)</small></label>
+    <input type="email" id="t-email" name="email" autocomplete="email" placeholder="your email · or leave blank">
+
+    <label class="consent" for="t-consent"><input type="checkbox" id="t-consent" name="consent_to_publish" value="yes"><span>If it is chosen, my testimony may be published on this site under the name above. Without this mark it is read and kept, never published.</span></label>
+
+    <button class="send" id="t-send" type="submit">Enter it</button>
+    <p class="note" id="t-note" role="status" hidden></p>
+  </form>
+
+  <p class="fine">Your address is used only to tell you if your testimony is entered. It is never shown and never added to any list. To have a testimony removed from the record, write to grimdarkgavincichronicles@gmail.com.</p>
+</main>
+<script>
+(function(){
+  var f=document.getElementById('testimony'),b=document.getElementById('t-send'),n=document.getElementById('t-note');
+  var m=new Date().toLocaleString('en-US',{month:'long',year:'numeric'});
+  document.getElementById('subj').value='Testimony · '+m;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    b.disabled=true;n.hidden=true;
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){
+        if(!x.ok){b.disabled=false;n.hidden=false;n.textContent='It did not reach the Archive. Nothing was kept. Try it again.';return;}
+        f.querySelectorAll('textarea,input,label,button').forEach(function(el){el.hidden=true;});
+        n.hidden=false;n.textContent='Received. The Archive reads every testimony at the turn of the month.';
+      })
+      .catch(function(){b.disabled=false;n.hidden=false;n.textContent='It did not reach the Archive. Nothing was kept. Try it again.';});
+  });
+})();
+</script>
+</body>
+</html>
