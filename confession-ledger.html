@@ -377,7 +377,7 @@ function renderLedger(entries){
     const t=document.createElement('span');t.className='conf-time';t.textContent=formatTime(e.time);
     const w=document.createElement('div');w.className='conf-word';w.textContent=e.word;
     const r=document.createElement('div');r.className='conf-response-text '+String(e.voiceCls||'voice-codex').replace(/[^a-z-]/g,'');r.textContent=e.response;
-    const v=document.createElement('div');v.className='conf-voice-attr';v.textContent=String(e.voiceLabel||'').replace(/^—\s*/,'');
+    const v=document.createElement('div');v.className='conf-voice-attr';v.textContent=String(e.voiceLabel||'').replace(/^\u2014\s*/,'');
     c.append(t,w,r,v);
     if(e.after){const a=document.createElement('div');a.className='conf-after';a.textContent=e.after;c.appendChild(a);}
     list.appendChild(c);

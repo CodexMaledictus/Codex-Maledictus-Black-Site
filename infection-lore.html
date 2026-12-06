@@ -1712,7 +1712,7 @@ function runCorruption(el){
 
 function initCorruption(){
   function loop(){
-    const delay=45000+Math.random()*45000; // 45–90s
+    const delay=45000+Math.random()*45000; // 45 to 90s
     setTimeout(()=>{
       const idle=Date.now()-corruptActivity>20000; // reader stepped away
       if(!document.hidden && !idle){
@@ -1722,7 +1722,7 @@ function initCorruption(){
       loop();
     },delay);
   }
-  setTimeout(loop, 30000+Math.random()*20000); // first one 30–50s in
+  setTimeout(loop, 30000+Math.random()*20000); // first one 30 to 50s in
 }
 
 function initPage(){

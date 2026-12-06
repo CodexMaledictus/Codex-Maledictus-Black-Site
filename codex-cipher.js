@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CODEX CIPHER — the shared conduit for the descent-puzzle system.
+   CODEX CIPHER: the shared conduit for the descent-puzzle system.
 
    This file is deliberately boring. It is the wiring, not the fixtures.
    Each page declares its own trigger (the page-native, lore-gated act
@@ -31,8 +31,8 @@
       // Words, in descent order: index → pale archive → witness circle.
       //   index         : "unheard"   (the word the surface only says in lowercase)
       //   pale archive   : "remembers" (what the Codex does instead of recording)
-      //   witness circle : "me"        (spoken from inside — Apollo's position)
-      // Phrase: "the codex remembers me unheard"  — a Witness saying the true
+      //   witness circle : "me"        (spoken from inside, Apollo's position)
+      // Phrase: "the codex remembers me unheard", a Witness saying the true
       // recognition back to the document. Held here; pages reveal it in pieces.
       phrase: 'the codex remembers me unheard',
       // safety net: the three words in reading order also open the seam,
@@ -44,7 +44,7 @@
     /* ── The Infection limb. The Rot's arc. Six pages, six strokes of an
           ORIGINAL Codex glyph (The Returning Mark), not a phrase. The gate
           is a drawing gate (codex-sigil.js), so this limb is solved by
-          drawing, not typing — there is no phrase to assemble. The six
+          drawing, not typing. There is no phrase to assemble. The six
           fragments are earned one per page via each page's native trigger,
           and each page reveals its WORD as lore-flavor (the three truths
           the song insists on), even though the gate itself reads the glyph.
@@ -129,7 +129,7 @@
     };
   }
 
-  /* ── gate validation — the heart of the lock (PHRASE-gated limbs).
+  /* ── gate validation, the heart of the lock (PHRASE-gated limbs).
         Returns a structured verdict so the gate can fail IN CHARACTER:
           ok            → all markers present AND phrase correct
           reason:'phrase'  → markers fine, words wrong
@@ -206,8 +206,8 @@
         Infection words are the three truths the song insists on, doubled
         across the six strokes so each page has a word to surface as flavor:
         the Mark is gate-read, but the WORDS are the lore reward the reader
-        carries. "corruption does not begin it returns" — six words, six
-        pages, in descent order — with the song's two deeper truths
+        carries. "corruption does not begin it returns", six words, six
+        pages, in descent order, with the song's two deeper truths
         ("inside", "remembered") living in the solve fragment, not here. ── */
   var WORD_FOR = {
     'fragment-0': 'unheard',
@@ -228,7 +228,7 @@
     if (!LIMBS[limbId]) LIMBS[limbId] = def;
   }
 
-  /* ── reset (dev / "clear my descent") — never touches witness state ── */
+  /* ── reset (dev / "clear my descent"), never touches witness state ── */
   function reset() { try { global.localStorage.removeItem(STORE_KEY); } catch (e) {} }
 
   global.Cipher = {
