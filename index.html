@@ -2818,13 +2818,12 @@
         buildSummons({forced:true});
       });
     }
-    /* a "Leave your frequency" link from another room lands here and opens the summons once the boot is gone */
+    /* someone who arrives on /#leave (a bio link, or the link from another room) came to sign. The opening steps aside and the summons rises at once; everyone else still sees the opening in full */
     if(location.hash==='#leave'){
-      var tries=0, w=setInterval(function(){
-        var b=document.getElementById('boot');
-        var gone=!b||getComputedStyle(b).display==='none'||getComputedStyle(b).opacity==='0';
-        if(gone||++tries>30){ clearInterval(w); if(summonEl){ summonEl.classList.add('cs-up'); } else { buildSummons({forced:true}); } }
-      },500);
+      var bootNow=document.getElementById('boot'), mainNow=document.getElementById('main');
+      if(bootNow){ bootNow.classList.add('out'); }
+      if(mainNow){ mainNow.classList.add('show'); }
+      setTimeout(function(){ if(summonEl){ summonEl.classList.add('cs-up'); } else { buildSummons({forced:true}); } },400);
     }
   })();
   </script>
