@@ -55,6 +55,13 @@ section p{font-size:clamp(18px,2.6vw,20px);line-height:1.6;margin-bottom:16px;ma
 #SUMMON{margin-bottom:30px;}
 footer{text-align:center;font:italic 400 19px 'IM Fell English',serif;color:var(--dim);padding-top:18px;border-top:1px solid var(--gold2);}
 @media (max-width:480px){.maker{grid-template-columns:1fr;}.maker img{max-width:220px;}.dls{grid-template-columns:1fr;}}
+.csm-note{font-size:18px;line-height:1.5;margin:0 0 12px;color:var(--bone);}
+.csm-form{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.csm-input{flex:1 1 200px;min-width:0;background:#060406;border:1px solid var(--gold2);color:var(--bone);font:400 16px 'Share Tech Mono',monospace;padding:12px;caret-color:var(--gold);}
+.csm-input:focus{outline:none;border-color:var(--gold);}
+.csm-input::placeholder{color:var(--dim);}
+.csm-send{background:none;border:1px solid var(--gold);color:var(--gold);font:400 13px 'Share Tech Mono',monospace;letter-spacing:.14em;text-transform:uppercase;padding:12px 18px;cursor:pointer;}
+.csm-send:hover{background:var(--gold);color:var(--room);}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
