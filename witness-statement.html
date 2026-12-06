@@ -32,7 +32,9 @@ input[type=email]{font:400 16px 'Share Tech Mono',monospace;}
 textarea{min-height:200px;resize:vertical;}
 textarea:focus,input:focus{outline:none;border-color:var(--gold);}
 ::placeholder{color:var(--dim);opacity:.8;}
-.consent{font:400 18px/1.5 'IM Fell English',serif;letter-spacing:0;text-transform:none;color:var(--dim);font-size:16px;margin:4px 0 22px;}
+.consent{display:flex;gap:12px;align-items:flex-start;font:400 16px/1.55 'IM Fell English',serif;letter-spacing:0;text-transform:none;color:var(--bone);margin:4px 0 22px;cursor:pointer;}
+.consent input{flex:0 0 22px;width:22px;height:22px;margin-top:3px;accent-color:var(--gold);}
+.hint{font-size:16px;line-height:1.5;color:var(--dim);margin:-2px 0 10px;max-width:36em;}
 .send{background:none;border:1px solid var(--gold);color:var(--gold);font:400 13px 'Share Tech Mono',monospace;letter-spacing:.16em;text-transform:uppercase;padding:14px 22px;cursor:pointer;}
 .send:hover,.send:focus-visible{background:var(--gold);color:var(--room);outline:none;}
 .send[disabled]{opacity:.5;cursor:wait;}
@@ -44,33 +46,40 @@ textarea:focus,input:focus{outline:none;border-color:var(--gold);}
 <body>
 <main id="APP">
   <a class="home" href="/">Return to the Surface</a>
-  <div class="eye">Give your testimony</div>
-  <h1>Witness Statement</h1>
-  <p class="one">Some things you hear stay with you. If something here stayed with you, set it down.</p>
-  <p class="two">Each month the Archive reads every statement. The ones that must not go unheard are filed in the record, under the handle their witness chose.</p>
+  <div class="eye">Witness Statement</div>
+  <h1>Give your testimony</h1>
+  <p class="one">The record keeps what is given to it. Tell it what you witnessed.</p>
 
   <form id="statement" action="https://formspree.io/f/mnjrrlbo" method="POST">
     <input type="hidden" name="_subject" id="subj" value="Witness Statement">
     <input type="hidden" name="form" value="witness-statement">
     <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
 
-    <label for="t-words">Your statement</label>
-    <textarea id="t-words" name="statement" required maxlength="3000" placeholder="What you heard, and what it did."></textarea>
+    <label for="t-words">What you witnessed</label>
+    <p class="hint">Something you saw, heard or lived that you were told to forget, or that seems too strange to be true. Tell it plainly, as long as you like.</p>
+    <textarea id="t-words" name="statement" required maxlength="8000"></textarea>
 
-    <label for="t-name">Your handle <small>(the name to file it under, never your real name)</small></label>
-    <input type="text" id="t-name" name="handle" required maxlength="60" autocomplete="off" placeholder="the handle the record will keep">
+    <label for="t-when">When and where</label>
+    <p class="hint">As close as you can remember. "I don't know" is an answer.</p>
+    <input type="text" id="t-when" name="when_and_where" maxlength="200">
 
-    <label for="t-email">An address, if you want word when it is filed <small>(optional)</small></label>
-    <input type="email" id="t-email" name="email" autocomplete="email" placeholder="your email · or leave blank">
+    <label for="t-name">The name to file it under</label>
+    <p class="hint">A handle or a name you go by. Not your real name.</p>
+    <input type="text" id="t-name" name="handle" required maxlength="60" autocomplete="off">
 
-    <p class="consent">By sending this, you agree that Codex Maledictus may publish your statement, edited only for length and spelling, on codexmaledictus.com, on World Anvil and on its social pages, under the handle you give here and never your real name. It stays yours. You can ask us to take it down at any time. Write only what is yours to tell, and leave out the real names of anyone else. You’re 16 or older.</p>
+    <label for="t-email">Where the record can write back to you</label>
+    <p class="hint">An email. It is never shown.</p>
+    <input type="email" id="t-email" name="email" autocomplete="email">
 
-    <button class="send" id="t-send" type="submit">Enter it</button>
+    <label class="consent" for="t-consent"><input type="checkbox" id="t-consent" name="consent_to_publish" value="yes" required><span>By sending this, you agree that Codex Maledictus may publish your statement, edited only for length and spelling, on codexmaledictus.com, on World Anvil and on its social pages, under the handle you give here and never your real name. It stays yours. You can ask us to take it down at any time. Write only what is yours to tell, and leave out the real names of anyone else. You’re 16 or older.</span></label>
+
+    <button class="send" id="t-send" type="submit">File it</button>
     <p class="note" id="t-note" role="status" hidden></p>
   </form>
 
-  <p class="fine">Your address is used only to tell you if your statement is filed. It is never shown and never added to any list. To have a statement taken down, write to grimdarkgavincichronicles@gmail.com.</p>
+  <p class="fine">To have a statement taken down, write to grimdarkgavincichronicles@gmail.com.</p>
 </main>
+
 <script>
 (function(){
   var f=document.getElementById('statement'),b=document.getElementById('t-send'),n=document.getElementById('t-note');
@@ -83,8 +92,8 @@ textarea:focus,input:focus{outline:none;border-color:var(--gold);}
       .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
       .then(function(x){
         if(!x.ok){b.disabled=false;n.hidden=false;n.textContent='It did not reach the Archive. Nothing was kept. Try it again.';return;}
-        f.querySelectorAll('textarea,input,label,button').forEach(function(el){el.hidden=true;});
-        n.hidden=false;n.textContent='Received. The Archive reads every statement at the turn of the month.';
+        f.querySelectorAll('textarea,input,label,button,.hint').forEach(function(el){el.hidden=true;});
+        n.hidden=false;n.textContent='Received by the Pale Archivum. Each month the record enters the statements it can’t let go of. If yours is one, you’ll hear from it.';
       })
       .catch(function(){b.disabled=false;n.hidden=false;n.textContent='It did not reach the Archive. Nothing was kept. Try it again.';});
   });
