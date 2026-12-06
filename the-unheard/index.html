@@ -39,6 +39,7 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
 .record .margin span{font:400 11px 'Share Tech Mono',monospace;letter-spacing:.18em;text-transform:uppercase;font-style:normal;margin-right:8px;color:var(--gold);}
 .record .sign{font-size:17px;color:var(--dim);}
 .record .ally{color:var(--gold);}
+.record .since{font:400 12px/1.8 'Share Tech Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:-6px;}
 .keep{font-size:18px;line-height:1.6;color:var(--dim);margin-top:26px;max-width:34em;}
 .home{display:inline-block;margin-top:34px;font:400 12px 'Share Tech Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);text-decoration:none;}
 .home:hover,.home:focus-visible{color:var(--gold);outline:none;}
@@ -76,6 +77,7 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
       <p>A whole city pressed clay on its own eyes and called it a map. He had it on him too. He walked to the water blind and washed it off, and when he told them what he saw, they put him out.</p>
       <p class="margin"><span>Margin</span> He said it has to be you that asks. Nobody could wash it off for them. They came down here and asked, and the clay came off on the way.</p>
       <p class="ally">The record files you as a Witness, and as his kin.</p>
+      <p class="since" id="kin-since" hidden></p>
       <p class="sign">Filed by Elvain Vhris, Shadow Scribe of the Codex Maledictus.</p>
     </div>
 
@@ -85,6 +87,16 @@ h2{font:600 clamp(19px,3.2vw,23px) 'Cinzel',serif;letter-spacing:.04em;color:var
   <p class="keep">Keep it close. If you share the door, share it with someone who will listen to the end.</p>
   <a class="home" href="/witness-circle.html">Back to the Witness Circle</a>
 </main>
+<script>
+// the first month this device opened the room is kept on this device only, and shown back to its kin
+(function(){
+  var K='codex_kin_since',d=null;
+  try{d=localStorage.getItem(K);if(!d){d=new Date().toISOString().slice(0,7);localStorage.setItem(K,d);}}catch(x){}
+  if(!d)return;
+  var p=d.split('-'),m=new Date(+p[0],+p[1]-1,1).toLocaleString('en-US',{month:'long',year:'numeric'}),el=document.getElementById('kin-since');
+  if(el){el.textContent='Kin since '+m;el.hidden=false;}
+})();
+</script>
 <script>
 (function(){
   var a=document.getElementById('song'),b=document.getElementById('play'),bar=document.getElementById('bar'),
