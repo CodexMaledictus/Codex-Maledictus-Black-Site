@@ -2,6 +2,9 @@
 (function(global){
   'use strict';
   var KEY = 'codex_summons_v1', ACTION = 'https://app.kit.com/forms/9535977/subscriptions';
+  // what confirming gives, and where to look after sending. A room's own line that already speaks of the letter is left alone.
+  var GIVES = 'Answer the letter it sends, and the inner reading opens.', INBOX = 'A letter is on its way to you. Open it and confirm, or the record cannot write back.';
+  function plus(t, add){ return /confirm|letter/i.test(t||'') ? t : (t ? t + ' ' + add : add); }
   function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
   function save(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
   global.CodexSummon = {
@@ -23,7 +26,7 @@
         });
         host.appendChild(again); return;
       }
-      note.textContent = o.invite;
+      note.textContent = plus(o.invite, GIVES);
       var form = document.createElement('form');
       form.className = 'csm-form';
       var input = document.createElement('input');
@@ -46,7 +49,7 @@
             return;
           }
           var s = load(); s.subscribed = true; save(s);
-          form.remove(); note.textContent = o.done;
+          form.remove(); note.textContent = plus(o.done, INBOX);
         }).catch(function(){
           send.disabled = false;
           note.textContent = 'It did not reach the file. Nothing was kept. Try it again.';

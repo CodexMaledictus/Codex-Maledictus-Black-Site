@@ -2700,10 +2700,10 @@
     function doneMessage(){
       try{
         if(typeof DESIGNATION==='object'&&DESIGNATION&&DESIGNATION.full){
-          return 'You have been seen, '+DESIGNATION.full+'. What comes next has already begun.';
+          return 'You have been seen, '+DESIGNATION.full+'. What comes next has already begun. A letter is on its way to you. Open it and confirm, or the record cannot write back.';
         }
       }catch(e){}
-      return 'You have been seen. What comes next has already begun.';
+      return 'You have been seen. What comes next has already begun. A letter is on its way to you. Open it and confirm, or the record cannot write back.';
     }
 
     function buildSummons(opts){
@@ -2725,7 +2725,7 @@
           '<div class="cs-band">'
         +   '<button class="cs-close" id="cs-close" aria-label="dismiss">\u00d7</button>'
         +   '<div class="cs-spook" id="cs-spook"></div>'
-        +   '<div class="cs-invite">You have been seen. Leave your frequency and the Archive will know you as <em>Acolyte</em>.</div>'
+        +   '<div class="cs-invite">You have been seen. Leave your frequency and the Archive will know you as <em>Acolyte</em>. Answer the letter it sends, and the inner reading opens.</div>'
         +   '<form class="cs-form" id="cs-form" action="'+KIT_ACTION+'" method="post">'
         +     '<input class="cs-input" id="cs-email" type="email" name="email_address" placeholder="your frequency · email" required aria-label="email" />'
         +     '<button class="cs-submit" type="submit"><span id="cs-submit-label">Become Acolyte</span></button>'
