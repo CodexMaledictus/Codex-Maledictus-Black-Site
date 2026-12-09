@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/claims", "destination": "/claims.html", "permanent": true },
     { "source": "/gospel-hub.html", "destination": "/madmens-gospel.html", "permanent": true },
     { "source": "/apocrypha.html", "destination": "/apocrypha-infection.html", "permanent": true },
     { "source": "/the-codex.html", "destination": "/", "permanent": true },
