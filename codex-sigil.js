@@ -1,5 +1,5 @@
 /* ════════════════════════════════════════════════════════════════
-   CODEX SIGIL , The Returning Mark drawing engine.
+   CODEX SIGIL · The Returning Mark drawing engine.
 
    A self-contained, drop-in gate where a solver draws the six-stroke
    original Codex glyph in the correct order. Hybrid feel: ghost-guided
@@ -8,9 +8,9 @@
    when the six device-earned markers are present AND the glyph is drawn.
 
    Exposes: window.CodexSigil.mount(hostEl, opts)
-     opts.onSolve()      , called when glyph drawn correctly in order
-     opts.forceGhost     , true to always ghost (testing)
-     opts.markersPresent , function -> bool (the 6 earned markers check)
+     opts.onSolve()      · called when glyph drawn correctly in order
+     opts.forceGhost     · true to always ghost (testing)
+     opts.markersPresent · function -> bool (the 6 earned markers check)
 
    The glyph geometry is The Returning Mark (see below). Original to the
    Codex. It resolves to nothing but the Codex; that is the point.
@@ -86,7 +86,7 @@
       '<div class="csigil-head">THE RETURNING MARK</div>'
       +'<div class="csigil-sub">'+(ghost?'Trace the six strokes in the order they are given. The Mark teaches itself once.':'Draw the Mark from memory. Six strokes. The order is the doctrine.')+'</div>'
       +'<div class="csigil-stage"><canvas class="csigil-ghost"></canvas><canvas class="csigil-ink"></canvas></div>'
-      +'<div class="csigil-note" id="csigil-note">'+(ghost?'Stroke 1 of 6 , the descent begins at the crown.':'Begin.')+'</div>'
+      +'<div class="csigil-note" id="csigil-note">'+(ghost?'Stroke 1 of 6. The descent begins at the crown.':'Begin.')+'</div>'
       +'<div class="csigil-controls"><button class="csigil-btn" id="csigil-undo">Undo Last Stroke</button><button class="csigil-btn" id="csigil-reset">Start Over</button></div>';
     host.appendChild(wrap);
 
@@ -166,7 +166,7 @@
     function commitStroke(stroke){
       var err=shapeError(stroke,STROKES[current].pts);
       if(err>TOL){
-        // wrong shape for the EXPECTED stroke , check if it matches a LATER inside stroke (ordering error)
+        // wrong shape for the EXPECTED stroke · check if it matches a LATER inside stroke (ordering error)
         var hint=REFUSALS.offShape;
         if(current<3){
           // tried an inside/return mark too early?
@@ -215,7 +215,7 @@
       if(current===0)return;current--;locked.pop();drawLocked();note(ghost?('Stroke '+(current+1)+' of 6.'):'Stroke removed.');
     };
     wrap.querySelector('#csigil-reset').onclick=function(){
-      current=0;locked=[];raw=[];drawLocked();note(ghost?'Stroke 1 of 6 , the descent begins at the crown.':'Begin.');
+      current=0;locked=[];raw=[];drawLocked();note(ghost?'Stroke 1 of 6. The descent begins at the crown.':'Begin.');
     };
 
     drawLocked();
